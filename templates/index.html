@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Linked List Visualizer</title>
+<link rel="stylesheet"
+ href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ===== SIDEBAR ===== -->
+
+<div class="menu">
+<h2>Linked List Operations</h2>
+
+<form method="POST">
+
+<button name="option" value="1">Insert node at first</button>
+<button name="option" value="2">Insert node at last</button>
+<button name="option" value="3">Insert node at N th position</button>
+<button name="option" value="4">Insert node before N th position</button>
+<button name="option" value="5">Insert node after N th position</button>
+
+<button name="option" value="6">Delete node at first</button>
+<button name="option" value="7">Delete node at last</button>
+<button name="option" value="8">Delete node at N th position</button>
+<button name="option" value="9">Delete node before N th position</button>
+<button name="option" value="10">Delete node after N th position</button>
+
+<button name="option" value="11">Update the given node</button>
+<button name="option" value="12">Insert new data before given data</button>
+<button name="option" value="13">Insert new data after given data</button>
+
+<button name="option" value="14">Delete the node of given data</button>
+<button name="option" value="15">Delete the node before the given data</button>
+<button name="option" value="16">Delete the node after the given data</button>
+
+<button name="option" value="17">Length of list</button>
+<button name="option" value="18">Sum of all nodes</button>
+<button name="option" value="19">Sort the nodes</button>
+<button name="option" value="20">Delete entire list</button>
+<button name="option" value="21">Display all nodes</button>
+<button name="option" value="22">Exit</button>
+
+</form>
+</div>
+
+
+<!-- ===== MAIN ===== -->
+
+<div class="main">
+
+<h1>Linked List Visualizer</h1>
+
+{% if option %}
+<form method="POST">
+<input type="hidden" name="option" value="{{option}}">
+<input type="hidden" name="action" value="perform">
+
+{% if option in ["1","2"] %}
+<input name="data" placeholder="Enter data">
+
+{% elif option in ["3","4","5"] %}
+<input name="pos" placeholder="Position">
+<input name="data" placeholder="Data">
+
+{% elif option in ["8","9","10"] %}
+<input name="pos" placeholder="Position">
+
+{% elif option in ["11","12","13"] %}
+<input name="data" placeholder="Existing data">
+<input name="newData" placeholder="New data">
+
+{% elif option in ["14","15","16"] %}
+<input name="data" placeholder="Data">
+
+{% elif option == "19" %}
+<label>Sort Order:</label>
+<select name="order">
+<option value="">Select</option>
+<option value="asc">Ascending</option>
+<option value="desc">Descending</option>
+</select>
+
+{% endif %}
+
+<br><br>
+<button type="submit">Perform Operation</button>
+</form>
+{% endif %}
+
+<h2>{{msg}}</h2>
+
+
+{% if old_list %}
+<h3>Old List</h3>
+<div class="list">
+<div class="head">HEAD →</div>
+{% for n in old_list %}
+<div class="node">{{n}}</div>
+{% endfor %}
+<div class="null">NULL</div>
+</div>
+{% endif %}
+
+
+{% if new_list %}
+<h3>New List</h3>
+<div class="list">
+<div class="head">HEAD →</div>
+{% for n in new_list %}
+<div class="node {% if n == highlight %}highlight{% endif %}">
+{{n}}
+</div>
+{% endfor %}
+<div class="null">NULL</div>
+</div>
+{% endif %}
+
+</div>
+</div>
+
+</body>
+</html>
